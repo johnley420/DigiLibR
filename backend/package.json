@@ -1,0 +1,49 @@
+{
+  "name": "@research-repository/backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "typecheck": "tsc -p tsconfig.tests.json",
+    "db:check": "tsx src/scripts/checkDatabase.ts",
+    "db:setup": "tsx src/scripts/setupDatabase.ts",
+    "db:migrate": "tsx src/scripts/migrateDatabase.ts",
+    "db:status": "tsx src/scripts/databaseStatus.ts",
+    "db:verify": "node --import tsx --test tests/database/*.test.ts",
+    "auth:setup": "tsx src/scripts/setupAuthentication.ts",
+    "auth:seed": "tsx src/scripts/seedAuthentication.ts",
+    "auth:test-accounts": "tsx src/scripts/createPhase14TestAccounts.ts",
+    "smtp:check": "tsx src/scripts/checkSmtp.ts",
+    "test:auth": "node --import tsx --test tests/auth/*.test.ts",
+    "test": "node --import tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mariadb": "^3.4.5",
+    "multer": "^2.0.2",
+    "nodemailer": "^10.0.14",
+    "zod": "^4.1.11"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/cookie-parser": "^1.4.9",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.3",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/multer": "^2.0.0",
+    "@types/node": "^24.5.2",
+    "@types/nodemailer": "^7.0.1",
+    "tsx": "^4.20.5",
+    "typescript": "~5.9.2"
+  }
+}

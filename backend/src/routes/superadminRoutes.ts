@@ -1,0 +1,28 @@
+import { Router } from 'express';
+import { requireAuthentication, requireRole } from '../middleware/authorization.js';
+import { profile } from '../controllers/authController.js';
+import { listAdminAuditLogs } from '../controllers/adminAuditController.js';
+import { getAnnouncement, listAnnouncementRecipients, listAnnouncements, sendAnnouncement } from '../controllers/announcementController.js';
+import { superadminDashboard } from '../controllers/dashboardController.js';
+import { createAdmin, createStudent, getAdmin, getStudent, listAdmins, listStudents, researchOverview, setAdminStatus, setStudentStatus, updateAdmin, updateStudent } from '../controllers/superadminController.js';
+
+export const superadminRoutes = Router();
+superadminRoutes.use(requireAuthentication, requireRole('superadmin'));
+superadminRoutes.get('/dashboard', superadminDashboard);
+superadminRoutes.get('/admins', listAdmins);
+superadminRoutes.post('/admins', createAdmin);
+superadminRoutes.get('/admins/:id', getAdmin);
+superadminRoutes.put('/admins/:id', updateAdmin);
+superadminRoutes.post('/admins/:id/status', setAdminStatus);
+superadminRoutes.get('/students', listStudents);
+superadminRoutes.post('/students', createStudent);
+superadminRoutes.get('/students/:id', getStudent);
+superadminRoutes.put('/students/:id', updateStudent);
+superadminRoutes.post('/students/:id/status', setStudentStatus);
+superadminRoutes.get('/research', researchOverview);
+superadminRoutes.get('/admin-logs', listAdminAuditLogs);
+superadminRoutes.get('/announcement-recipients', listAnnouncementRecipients);
+superadminRoutes.get('/announcements', listAnnouncements);
+superadminRoutes.post('/announcements', sendAnnouncement);
+superadminRoutes.get('/announcements/:id', getAnnouncement);
+superadminRoutes.get('/profile', profile);

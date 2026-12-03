@@ -1,0 +1,28 @@
+{
+  "name": "research-repository-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "School research repository and student research monitoring system",
+  "workspaces": ["frontend", "backend"],
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c green,blue \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "dev:frontend": "npm run dev -w frontend",
+    "dev:backend": "npm run dev -w backend",
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "check": "npm run typecheck --workspaces && npm run lint -w frontend",
+    "db:check": "npm run db:check -w backend",
+    "db:setup": "npm run db:setup -w backend",
+    "db:migrate": "npm run db:migrate -w backend",
+    "db:status": "npm run db:status -w backend",
+    "db:verify": "npm run db:verify -w backend",
+    "auth:setup": "npm run auth:setup -w backend",
+    "auth:seed": "npm run auth:seed -w backend",
+    "auth:test-accounts": "npm run auth:test-accounts -w backend",
+    "smtp:check": "npm run smtp:check -w backend",
+    "test:auth": "npm run test:auth -w backend",
+    "test": "npm run test -w backend",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": { "@playwright/test": "^1.56.1", "concurrently": "^9.2.1" }
+}
